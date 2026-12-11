@@ -21,3 +21,10 @@ Software developer in Toronto. I build software for work people still do by hand
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaheem-pp/shaheem-pp/output/crossed-dark.svg">
   <img alt="The past year as a calendar, with every active day crossed off in pen." src="https://raw.githubusercontent.com/shaheem-pp/shaheem-pp/output/crossed-light.svg" width="100%">
 </picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaheem-pp/shaheem-pp/output/quote-dark.svg">
+  <img alt="Today's quote about technology, business or product, with who said it, their title and where they said it." src="https://raw.githubusercontent.com/shaheem-pp/shaheem-pp/output/quote-light.svg" width="100%">
+</picture>

@@ -1,7 +1,8 @@
 name: Render README
 
-# Draws the README's two widgets from the public contributions page
-# (scripts/render.py), then publishes them to the `output` branch.
+# Draws the README's three widgets (scripts/render.py): two from the public
+# contributions page and the day's quote from scripts/quotes.json. Then it
+# publishes them to the `output` branch.
 on:
   schedule:
     - cron: "23 */6 * * *"
