@@ -1,0 +1,83 @@
+/* The design is finished. To change the site, edit README.md. */
+
+@font-face { font-family: Bricolage; src: url("/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Caveat; src: url("/fonts/caveat.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #131313;
+  --soft: #63615d;
+  --pen: #cc3d1b;
+  --column: 19.5rem;
+  --inset: 1.25rem;
+  --tint: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #111112; --ink: #f5f4f1; --soft: #a3a19c; --pen: #ff8a63; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.5 Bricolage, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+header, main { max-width: 64rem; margin: 0 auto; padding: 2rem 1.75rem 0; }
+main { padding-bottom: 6rem; }
+p { margin: 0; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--pen); }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 4px; border-radius: 2px; }
+
+header { display: flex; justify-content: space-between; font-weight: 700; }
+header a { text-decoration: none; }
+nav a { margin-left: 1.25rem; font-weight: 400; }
+
+/* Handwriting */
+em, s { font: 600 1.75rem/1 Caveat, cursive; letter-spacing: 0; color: var(--pen); text-decoration: none; white-space: nowrap; }
+
+/* The sentence */
+main > p:first-child { margin: 4.5rem 0 1.5rem; }
+main > p:first-child em { display: inline-block; font-size: 2.1rem; transform: rotate(-2deg); transform-origin: left; }
+h1 { max-width: 8.4em; margin: 0; font-size: clamp(2.6rem, 8.7vw, 6.6rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; }
+h1 em { display: inline-block; margin-left: -0.05em; font-size: 1.3em; font-weight: 700; line-height: 0.7; transform: rotate(-3deg); }
+h1 + p { max-width: 34ch; margin: 2.4rem 0 5rem; font-size: 1.35rem; color: var(--soft); }
+
+/* The list: chores on the left, what replaced them on the right. No lines: space separates rows, and a soft tint shows what you can open. */
+details, details + p { margin-inline: calc(var(--inset) * -1); border-radius: 1rem; }
+details { transition: background-color 0.15s ease; }
+details:hover, details[open] { background: var(--tint); }
+summary, details > p, details + p { position: relative; padding-left: calc(var(--column) + var(--inset)); padding-right: 4rem; }
+summary, details + p { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+summary { display: block; color: var(--soft); cursor: pointer; border-radius: 1rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; top: 1.4rem; right: var(--inset); color: var(--pen); font-size: 1.6rem; line-height: 1; transition: transform 0.15s ease; }
+[open] > summary::after { transform: rotate(45deg); }
+summary br { display: none; }
+summary b, details + p a { display: block; width: fit-content; color: var(--ink); font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+summary:hover b, details + p a:hover { color: var(--pen); }
+s, details + p em { position: absolute; top: 1.4rem; left: var(--inset); }
+details > p { max-width: calc(var(--column) + 54ch); padding-bottom: 0.6rem; }
+[open] { padding-bottom: 1rem; }
+[open] > summary { padding-bottom: 0.9rem; }
+details + p { margin-top: 2rem; }
+
+/* The pen stroke */
+s::after {
+  content: ""; position: absolute; inset: 0.1em -0.25em 0; background: var(--ink); opacity: 0.5;
+  mask: url("/stroke.svg") center / 100% 100% no-repeat;
+  animation: cross 0.45s ease-out calc(0.4s + var(--row, 0) * 0.2s) both;
+}
+details:nth-of-type(even) s::after { transform: scaleY(-1); }
+@keyframes cross { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { s::after { animation: none; } * { transition: none !important; } }
+
+hr { margin: 5rem 0 0; border: 0; }
+hr + p { max-width: calc(var(--column) + 60ch); padding-left: var(--column); color: var(--soft); }
+
+@media (max-width: 48rem) {
+  :root { --column: 0rem; --inset: 1rem; }
+  main > p:first-child { margin-top: 2.5rem; }
+  h1 em { margin-left: 0; }
+  h1 + p { margin-bottom: 4.5rem; font-size: 1.2rem; }
+  s, details + p em { position: relative; top: 0; display: block; width: fit-content; margin-bottom: 0.4rem; }
+}

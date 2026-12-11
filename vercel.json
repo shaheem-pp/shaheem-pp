@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "git": { "deploymentEnabled": { "output": false } },
+  "redirects": [{ "source": "/work/:slug", "destination": "/", "permanent": false }]
+}
