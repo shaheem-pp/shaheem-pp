@@ -1,0 +1,11 @@
+{
+  "name": "shaheem-pp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node site/build.mjs"
+  },
+  "dependencies": {
+    "marked": "18.4.1"
+  }
+}
