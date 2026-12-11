@@ -6,8 +6,6 @@ Software developer in Toronto. I build software for work people still do by hand
 - **After hours:** [Tifflo](https://tifflo.shaheem.dev/), delivery tracking for home-meal providers, with Django, PostgreSQL and the WhatsApp API
 - **Before:** backends for delivery and e-commerce apps in India, including one with 20,000+ users
 
-Most of my work lives in private repos, so the pinned ones below are side projects. Ask me about the rest.
-
 [shaheem.dev](https://www.shaheem.dev) · [LinkedIn](https://www.linkedin.com/in/shaheem-pp) · [X](https://x.com/the_codeholic)
 
 <br>
